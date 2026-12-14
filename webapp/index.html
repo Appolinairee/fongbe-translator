@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fongbe → Français Studio</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #131722; --panel2: #1a2030; --line: #262e40;
+    --txt: #e8ecf4; --mut: #8b95ad; --acc: #6d8dff; --acc2: #43d9a3;
+    --ok: #43d9a3; --warn: #ffb454; --bad: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1200px 600px at 80% -10%, #1b2540 0%, var(--bg) 55%);
+    color: var(--txt); margin: 0; min-height: 100vh; padding: 2rem 1rem;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.5rem; }
+  .logo {
+    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--acc), #8b7bff); color: #fff;
+    box-shadow: 0 8px 20px rgba(109,141,255,.3); font-size: 1.3rem; font-weight: 700;
+  }
+  h1 { font-size: 1.4rem; margin: 0; letter-spacing: -.02em; }
+  .sub { color: var(--mut); font-size: .82rem; margin-top: .15rem; }
+  .card {
+    background: linear-gradient(180deg, var(--panel), #10141d);
+    border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem;
+    margin-bottom: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: .9rem; }
+  select {
+    font: inherit; color: var(--txt); background: var(--panel2);
+    border: 1px solid var(--line); border-radius: 12px; padding: .55rem .8rem; flex: 1; min-width: 200px;
+  }
+  button {
+    font: inherit; color: var(--txt); background: var(--panel2);
+    border: 1px solid var(--line); border-radius: 12px; padding: .55rem 1rem;
+    cursor: pointer; transition: transform .08s, border-color .15s;
+  }
+  button:hover { border-color: var(--acc); }
+  button:active { transform: scale(.97); }
+  button:disabled { opacity: .45; cursor: default; }
+  .btn-primary { background: linear-gradient(135deg, var(--acc), #7c6cf5); color: #fff; border: 0; font-weight: 600; }
+  textarea {
+    width: 100%; min-height: 110px; resize: vertical; font: inherit; color: var(--txt);
+    background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: .8rem;
+  }
+  .out {
+    width: 100%; min-height: 110px; font: inherit; color: var(--txt);
+    background: #0d1420; border: 1px solid var(--line); border-radius: 12px; padding: .8rem;
+    white-space: pre-wrap;
+  }
+  .meta { color: var(--mut); font-size: .78rem; margin-top: .5rem; display: flex; gap: 1rem; }
+  .samples { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  .chip {
+    font-size: .78rem; color: var(--mut); background: var(--panel2);
+    border: 1px solid var(--line); border-radius: 999px; padding: .35rem .8rem; cursor: pointer;
+  }
+  .chip:hover { color: var(--txt); border-color: var(--acc); }
+  .err { color: var(--bad); font-size: .85rem; margin-top: .5rem; }
+  .badge { font-size: .7rem; padding: .15rem .5rem; border-radius: 6px; background: var(--panel2); border: 1px solid var(--line); color: var(--mut); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">F</div>
+    <div>
+      <h1>Fongbe → Français Studio</h1>
+      <div class="sub">Bench traduction fon→fr — modèles commutables</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="row">
+      <select id="model"></select>
+      <button class="btn-primary" id="go">Traduire →</button>
+      <button id="swap" title=" inverser">⇄ FR→Fon</button>
+    </div>
+    <textarea id="src" placeholder="Texte en fongbe (ex: Kúdó, a fɔ́n ganjí à ?)"></textarea>
+    <div class="samples" id="samples"></div>
+    <div class="meta"><span id="modelInfo"></span><span id="timing"></span></div>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:.6rem"><strong>Français</strong></div>
+    <div class="out" id="dst">La traduction apparaîtra ici…</div>
+    <div class="err" id="err"></div>
+  </div>
+</div>
+
+<script>
+const SAMPLES = [
+  "Kúdó, a fɔ́n ganjí à ?",
+  "Kú dó nú wè tawun",
+  "Un ná wá sɔ́ zǎnzǎn",
+  "Tɛnigbe ɔ, tamɛlintɔ kplɔn yiji alavɔ doto zɔ kplɔn tɔ lɛ tɔn Stanford tɔn lɛ ɖɔ ye ja ɖe alinyan nu lanmɛ gbejegbeje kpɔn tɔn ɖokpo tɔn bɔ é na nɔn to wudjɔnu gbɛde kpɛvi bi agbaza tɔn lɛ",
+];
+const sel = document.getElementById('model');
+const src = document.getElementById('src');
+const dst = document.getElementById('dst');
+const err = document.getElementById('err');
+const timing = document.getElementById('timing');
+const modelInfo = document.getElementById('modelInfo');
+
+fetch('/api/models').then(r => r.json()).then(d => {
+  d.models.forEach(m => {
+    const o = document.createElement('option');
+    o.value = m.id; o.textContent = m.label;
+    sel.appendChild(o);
+  });
+});
+
+document.getElementById('samples').innerHTML = SAMPLES.map(s =>
+  `<span class="chip" data-t="${s.replace(/"/g,'&quot;')}">${s.slice(0,40)}…</span>`).join('');
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { src.value = c.dataset.t; });
+
+async function go() {
+  const text = src.value.trim();
+  if (!text) return;
+  err.textContent = ''; dst.textContent = '…'; timing.textContent = '';
+  document.getElementById('go').disabled = true;
+  try {
+    const r = await fetch('/api/translate', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({text, model: sel.value})
+    });
+    const d = await r.json();
+    if (d.error) { err.textContent = 'Erreur: ' + d.error; dst.textContent = ''; }
+    else { dst.textContent = d.pred; timing.textContent = `${d.sec}s — ${d.model}`; }
+  } catch(e) { err.textContent = 'Erreur réseau: ' + e; }
+  document.getElementById('go').disabled = false;
+}
+document.getElementById('go').onclick = go;
+src.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) go(); });
+</script>
+</body>
+</html>
