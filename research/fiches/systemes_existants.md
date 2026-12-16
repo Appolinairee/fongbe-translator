@@ -40,19 +40,19 @@
 |---|---|---|---|---|---|---|
 | **esacodeorg/trad-fon** | MADLAD-400-3B | FT complet | corpus esacode propriétaire (~136k+ paires CC-BY, 55 langues africaines) | bidirectionnel | Apache + CC-BY, gated (accès obtenu) | ✅ **5.96 / 29.29 — claim 52.4 non reproduit** |
 | masakhane/m2m100_418M_{fon_fr,fr_fon}_rel_news (+_ft) | M2M-100-418M | FT complet | JW300 + LAFAND | 1 sens chacun | AFL-3.0 | ✅ fon→fr : 4.42/25.05 |
-| masakhane/mbart50_fon_fr_news | mbart-50 | FT complet | MAFAND news | fon→fr | AFL-3.0 | ⏳ kernel v4 |
-| masakhane/afribyt5_fon_fr_news | ByT5 | FT complet | MAFAND news | fon→fr | AFL-3.0 | ⏳ kernel v4 |
+| masakhane/mbart50_fon_fr_news | mbart-50 | FT complet | MAFAND news | fon→fr | AFL-3.0 | ✅ 0.08 / 17.64 |
+| masakhane/afribyt5_fon_fr_news | ByT5 | FT complet | MAFAND news | fon→fr | AFL-3.0 | ✅ 2.50 / 19.59 |
 | masakhane/afrimt5_fon_fr_news | mT5 | FT complet | MAFAND news | fon→fr | AFL-3.0 | ✅ 1.53 / 18.64 |
 | masakhane/afrimbart_fon_fr_news | mBART | FT complet | MAFAND news | fon→fr | AFL-3.0 | ✅ 1.17 / 22.67 |
-| masakhane/{mt5,byt5}_fon_fr_news | mT5 / ByT5 | FT complet | MAFAND news | fon→fr | AFL-3.0 | ⏳ kernel v4 |
+| masakhane/{mt5,byt5}_fon_fr_news | mT5 / ByT5 | FT complet | MAFAND news | fon→fr | AFL-3.0 | ✅ 1.71-1.79 / ~18 |
 | masakhane/{mbart50,afrimt5,afribyt5,mt5,byt5,m2m100}_fr_fon_* | idem | FT complet | MAFAND news | fr→fon | AFL-3.0 | hors sens |
-| nellaw/nllb-fongbe-french-translation | NLLB-600M | FT complet | non documenté | fr→fon | CC-BY-NC | ⏳ kernel v4 |
+| nellaw/nllb-fongbe-french-translation | NLLB-600M | FT complet | non documenté | fr→fon | CC-BY-NC | ❌ 404 supprimé |
 | NazifToure/mbart-{fr-fon,french-fon}-opus | mbart-50 | FT complet | OPUS ~586k paires | fr→fon | MIT | ✅ sortie chinoise (bug mapping) |
 | ElFuegoX/fon-fr-lstm (3 variantes) | **LSTM seq2seq from scratch** | pas de pré-entraînement | ~39k paires custom | fon→fr | non spécifiée | ❌ tokenizer custom |
-| Zelyanoth/traduction_fon_french | MADLAD-3B | **PEFT** (adapters/LoRA) | non documenté | ? | non spécifiée | ⏳ kernel v4 |
-| Zelyanoth/my_fon_translation_model | NLLB ? | FT (détails inconnus) | non documenté | ? | non spécifiée | ⏳ kernel v4 |
-| Leonel-Maia/nllb_fon_fr | NLLB-600M | FT | non documenté | ? | non spécifiée | ⏳ kernel v4 |
-| finanfa-tech/nllb-fr-fon-v1 | NLLB-600M | FT + quantif. CT2 int8 | non documenté | fr↔fon | non spécifiée | ⏳ kernel v4 |
+| Zelyanoth/traduction_fon_french | MADLAD-3B | **PEFT** (adapters/LoRA) | non documenté | fon→fr | non spécifiée | ✅ 3.46 / 26.66 |
+| Zelyanoth/my_fon_translation_model | NLLB ? | FT (détails inconnus) | non documenté | ? | non spécifiée | ❌ 404 supprimé |
+| Leonel-Maia/nllb_fon_fr | NLLB-600M(?) | FT | non documenté | fon→fr | non spécifiée | ✅ **10.06 / 33.19** |
+| finanfa-tech/nllb-fr-fon-v1 | NLLB-600M | FT complet + quantif. CT2 int8 | 66k paires (v9 privé) | fr↔fon | CC-BY-NC | ✅ **8.25 / 31.14** |
 
 ## C. Services / produits
 
@@ -130,6 +130,8 @@ DeepL, Microsoft/Azure, Amazon, Yandex, Apple, PROMT, SYSTRAN, Lingvanex, Firefo
 | NazifToure mbart-opus | 0.01 | 3.07 | 997 | sortie chinoise (bug) |
 | MADLAD-7B | — | — | — | OOM T4 |
 | esacode trad-fon | 997 | 5.96 | 29.29 | 1660s beam4 — claim non reproduit |
+| finanfa nllb-fr-fon-v1 (CT2 int8) | 997 | 8.25 | 31.14 | 1304s CPU | NLLB-600M FT 66k |
+| Zelyanoth traduction_fon_french | 997 | 3.46 | 26.66 | 1010s | MADLAD-3B PEFT |
 
 Kernel Kaggle v4 terminé (16/12) : Leonel-Maia 10.06/33.19 = meilleur open source ; masakhane restants 0.08-2.5 ; 4 modèles non testables (erreur env / privés / CT2-only).
 

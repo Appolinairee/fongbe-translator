@@ -28,3 +28,5 @@ finanfa_nllb,kaggle-t4,nllb-fr-fon-v1,finanfa-tech/nllb-fr-fon-v1,fon-fr,inconnu
 nelaw_nllb,kaggle-t4,nllb-fongbe-french,nellaw/nllb-fongbe-french-translation,fon-fr,inconnu,,,,,,,"modele introuvable/prive",2026-12-16
 esacode_trad_fon,kaggle-t4,trad-fon-esacode,esacodeorg/trad-fon,fon-fr,esacode-proprietary,beam4 gpu,42,5.96,29.29,,,3000,27.7,"FLORES n=997, HF token via dataset prive, claim chrF++52.4 non reproduit",2026-12-16
 google_translate_gtx_v2,local-http,google-gtx,google/translate gtx+at,fon-fr,flores200,http,42,14.34,38.6,,,0,2.31,"n=997 complet (11 erreurs 429 refill via client=at)",2026-12-16
+zelyanoth_traduction,kaggle-t4,traduction_fon_french,Zelyanoth/traduction_fon_french,fon-fr,inconnu,greedy gpu torchao-upgrade,42,3.46,26.66,,,3000,16.8,"FLORES n=997, fix torchao>=0.16",2026-12-16
+finanfa_nllb_fr_fon_v1,local-cpu-ct2,nllb-fr-fon-v1,finanfa-tech/nllb-fr-fon-v1,fon-fr,v9-66k-pairs,beam4 int8 cpu,42,8.25,31.14,,,620,21.8,"FLORES n=997, NLLB-600M FT 66k paires, CC-BY-NC",2026-12-16

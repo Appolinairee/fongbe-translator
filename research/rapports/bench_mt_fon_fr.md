@@ -10,6 +10,7 @@
 | **NLLB-200-1.3B** | 997 | 9.64 | 31.78 | 212s GPU | pic NLLB base ; 3.3B légèrement en dessous |
 | NLLB-200-3.3B | 997 | 9.43 | 31.75 | 591s GPU | |
 | NLLB-200-600M | 997 | 7.74 | 29.04 | 108s GPU | |
+| finanfa-tech/nllb-fr-fon-v1 (NLLB-600M FT, 66k paires) | 997 | 8.25 | 31.14 | 1304s CPU int8 | meilleur fine-tune NLLB-600M |
 | **Google Translate (gtx+at)** | **997** | **14.34** | **38.60** | HTTP | endpoint gratuit sans clé, n=997 complet |
 | google/madlad400-3b-mt | 997 | 5.15 | 25.39 | 684s GPU | Apache-2.0 |
 | masakhane/m2m100_418M_fon_fr_rel_news | 997 | 4.42 | 25.05 | 584s GPU | |
@@ -20,9 +21,8 @@
 | masakhane/afrimt5_fon_fr_news | 997 | 1.53 | 18.64 | 187s GPU | |
 | masakhane/afrimbart_fon_fr_news | 997 | 1.17 | 22.67 | 855s GPU | |
 | naziftoure/mbart-fr-fon-opus | 997 | 0.01 | 3.07 | 676s GPU | sortie chinoise, mapping cassé |
-| Zelyanoth/traduction_fon_french | — | — | — | — | erreur env (torchao version) |
+| Zelyanoth/traduction_fon_french | 997 | 3.46 | 26.66 | 1010s GPU | MADLAD-3B PEFT, fix torchao |
 | Zelyanoth/my_fon_translation_model | — | — | — | — | modèle introuvable/privé |
-| finanfa-tech/nllb-fr-fon-v1 | — | — | — | — | repo CT2-only, pas de config HF |
 | nellaw/nllb-fongbe-french-translation | — | — | — | — | modèle introuvable/privé |
 | esacodeorg/trad-fon | 997 | 5.96 | 29.29 | 1660s GPU beam4 | **claim chrF++ 52.4 NON reproduit** sur FLORES — leur test 500 phrases est probablement plus facile/in-domain |
 | NLLB 600M/1.3B/3.3B v1 | 997 | ~1 | ~14 | — | bug src_lang, invalidé |
