@@ -14,8 +14,13 @@ N = 997
 MODELS = [
     ("masakhane/mbart50_fon_fr_news", 16),
     ("masakhane/afribyt5_fon_fr_news", 16),
+    ("masakhane/mt5_fon_fr_news", 16),
+    ("masakhane/byt5_fon_fr_news", 16),
     ("Zelyanoth/traduction_fon_french", 8),
+    ("Zelyanoth/my_fon_translation_model", 8),
+    ("Leonel-Maia/nllb_fon_fr", 16),
     ("finanfa-tech/nllb-fr-fon-v1", 16),
+    ("nelaw/nllb-fongbe-french-translation", 8),
 ]
 
 os.makedirs("preds", exist_ok=True)
